@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>银行支付活动页楼层搭建助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="panel input-panel">
+        <div class="panel-title">
+          <p class="eyebrow">JD Pay Campaign Builder</p>
+          <h1>银行支付活动页楼层搭建助手</h1>
+        </div>
+
+        <section class="form-section compact-grid">
+          <label class="field">
+            <span>合作银行</span>
+            <input id="bankName" value="工商银行成都分行" />
+          </label>
+          <label class="field">
+            <span>利益点数量</span>
+            <select id="benefitCount">
+              <option value="1">1个利益点</option>
+              <option value="2">2个利益点</option>
+              <option value="3">3个利益点</option>
+              <option value="4" selected>4个利益点</option>
+              <option value="5">5个利益点</option>
+              <option value="6">6个利益点</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>活动时间</span>
+            <input id="activityDate" value="5月16日-7月31日" />
+          </label>
+          <label class="field">
+            <span>颜色色系</span>
+            <select id="themeColor">
+              <option value="red">红色系</option>
+              <option value="blue">蓝色系</option>
+              <option value="green">绿色系</option>
+              <option value="gold">金色系</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="form-section">
+          <label class="field">
+            <span>头图主标题</span>
+            <input id="heroTitle" value="首绑储蓄卡立减6元" />
+          </label>
+          <label class="field field-gap">
+            <span>头图副标题</span>
+            <input id="heroSubtitle" value="工商银行成都分行专享" />
+          </label>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span>利益点文案</span>
+            <button id="addBenefit" class="ghost-button" type="button">增加一条</button>
+          </div>
+          <div id="benefitList" class="benefit-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span>头图视觉方案</span>
+          </div>
+          <div id="visualList" class="visual-list"></div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading">
+            <span>固定楼层</span>
+          </div>
+          <label class="check-row">
+            <input id="needFlow" type="checkbox" checked />
+            <span>支付流程</span>
+          </label>
+          <label class="check-row">
+            <input id="needRules" type="checkbox" checked />
+            <span>活动规则</span>
+          </label>
+        </section>
+
+        <section id="rulesInputSection" class="form-section">
+          <label class="field">
+            <span>活动规则内容</span>
+            <textarea id="rulesText" rows="8">活动时间：5月16日-7月31日 每日09:00:00-23:59:59
+活动对象：在京东支付已绑定工商银行成都分行储蓄卡的用户。
+活动内容：满足对应门槛并选择该银行卡完成在线支付，即有机会享受优惠。
+参与次数：活动期间，同一用户按活动规则享受优惠，名额有限，先到先得。</textarea>
+          </label>
+        </section>
+
+        <button id="generatePage" class="primary-button generate-button" type="button">确定生成页面</button>
+      </aside>
+
+      <section id="previewStage" class="preview-stage is-hidden">
+        <div class="preview-toolbar">
+          <div>
+            <p class="eyebrow">Live Preview</p>
+            <h2>活动页预览</h2>
+          </div>
+          <button id="exportImage" class="ghost-button" type="button">导出 PNG</button>
+        </div>
+        <div class="phone-frame">
+          <div id="phonePreview" class="phone-preview theme-red"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
